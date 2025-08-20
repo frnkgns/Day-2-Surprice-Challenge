@@ -1,0 +1,39 @@
+//so the problem was, how do we remove the duplicate rights, only return the unique ones as an array
+
+let result = [
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasGentrixReferralSourceAdmin"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasGentrixVisitAdmin"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "Admin"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "Admin"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasClinicianAccess"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasClinicianAccess"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasDischargeAccess"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasDischargeAccess"},
+{id: 66, teant_id: 1, employee_id: 21900, rights: "hasDischargeAccess"},
+]
+
+let Rights = [];
+let Unique = [];
+let existCount = 0;
+
+for(let x = 0; x < result.length; x++){
+    existCount = 0;                 //reset lang yung counter
+    Rights.push(result[x].rights);
+    
+    if(Rights.length > 0){
+        for(let y = 0; y < result.length; y++){
+            if(result[x].rights == Rights[y]) existCount += 1   
+            //add counter to see if once lang ba nag exist yung rights
+            
+            
+            console.log(result[x].rights == Rights[y], existCount);
+        }
+        
+        //then if only once then append using push
+        if(existCount == 1 ){
+            Unique.push(result[x].rights);
+        }
+    }
+}
+
+console.log(Unique);
